@@ -1,0 +1,75 @@
+# ============================================================
+# IMMUTABLE MODEL REGISTRY
+# ============================================================
+# This file is the SINGLE SOURCE OF TRUTH for all model names.
+# All pipelines must read model identifiers ONLY from this file.
+#
+# RULES:
+#   - Do NOT change any checkpoint name without explicit approval.
+#   - Do NOT add fallback or alternative model names.
+#   - Do NOT hardcode model names anywhere else in the codebase.
+#   - If a model cannot be loaded, raise a clear error — do NOT substitute.
+#
+# ALLOWED runtime changes (via presets.yaml):
+#   resolution, steps, guidance_scale, strength, enable/disable optional modules,
+#   CPU offload, attention slicing, xformers, VAE tiling.
+#
+# NOT ALLOWED:
+#   changing any checkpoint / model name listed below.
+# ============================================================
+
+# ============================================================
+# LOCAL MODEL PATHS
+# ============================================================
+# All models are already downloaded at:
+#   Computer_Vision_Project/Final-model/models/
+#
+# Folder layout (passed as local_models_dir to DesignPipeline):
+#   Realistic_Vision_V5.1_noVAE/          ← base_sd15
+#   controlnet_depth/                      ← controlnet_depth
+#   own_controlnet/                        ← controlnet_seg
+#   models--LiheYoung--depth-anything-large-hf/  ← depth
+#   openmmlab--upernet-convnext-small/     ← segmentation
+#   models--h94--IP-Adapter/               ← ip_adapter
+#   models--segmind--SSD-1B/               ← guide (SSD-1B)
+#
+# src/phase1.py auto-detects this path — no manual config needed.
+# ============================================================
+
+models:
+  # --- Core models (required) ---
+
+  # SD1.5 checkpoint — main backbone for Phase 1 (image redesign)
+  # and Phase 2 (per-frame diffusion refinement)
+  base_sd15: "SG161222/Realistic_Vision_V5.1_noVAE"
+
+  # Monocular depth estimation — used in both phases
+  depth: "LiheYoung/depth-anything-large-hf"
+
+  # Semantic segmentation — room structure parsing, used in both phases
+  segmentation: "openmmlab/upernet-convnext-small"
+
+  # ControlNet conditioners (SD1.5-compatible)
+  controlnet_depth: "lllyasviel/control_v11f1p_sd15_depth"
+  controlnet_seg: "lllyasviel/control_v11p_sd15_seg"
+
+  # Style reference adapter (SD1.5-compatible)
+  ip_adapter: "h94/IP-Adapter"
+  ip_adapter_subfolder: "models"
+  ip_adapter_weight_name: "ip-adapter_sd15.bin"
+  ip_adapter_image_encoder: "h94/IP-Adapter"
+  ip_adapter_image_encoder_subfolder: "models/image_encoder"
+
+  # --- Optional modules (feature flags in presets.yaml) ---
+
+  # Temporal motion module for Phase 2 video
+  animatediff: "guoyww/animatediff-lightning-4step-lora"
+
+  # Frame interpolation
+  rife: "rife-v4.6"
+
+  # Super-resolution upscaler
+  realesrgan: "RealESRGAN_x4plus"
+
+  # VAE (separate because base checkpoint is noVAE)
+  vae: "stabilityai/sd-vae-ft-mse"

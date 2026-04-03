@@ -1,0 +1,156 @@
+# ============================================================
+# RUNTIME PRESETS
+# ============================================================
+# These presets control runtime parameters ONLY.
+# Model names are NEVER specified here — they come from models.yaml.
+#
+# Three presets designed for RTX 3050 8GB VRAM:
+#   rtx3050_safe — conservative, anti-OOM, "good enough" quality
+#   balanced     — targets TZ specs: image <60s, video 16f <300s
+#   quality      — pushes quality within 8GB, may need heavy offload
+# ============================================================
+
+presets:
+  rtx3050_safe:
+    description: "Conservative preset — prioritizes stability over quality"
+    resolution:
+      width: 768
+      height: 512
+    phase1:
+      steps: 30
+      guidance_scale: 10
+      strength: 0.9
+      controlnet_depth_scale: 0.5
+      controlnet_seg_scale: 0.5
+      ip_adapter_scale: 0.4
+    phase2:
+      num_frames: 16
+      fps_base: 3
+      steps: 4
+      guidance_scale: 5.5
+      strength: 0.35
+      controlnet_depth_scale: 0.75
+      controlnet_seg_scale: 0.65
+      ip_adapter_scale: 0.60
+    memory:
+      fp16: true
+      attention_slicing: true
+      xformers: true
+      cpu_offload: true
+      sequential_offload: false
+      vae_tiling: true
+    optional_modules:
+      animatediff: false
+      realesrgan: false
+      rife: true
+    targets:
+      image_time_seconds: 55
+      video_time_seconds: 240
+      vram_peak_gb: 7.5
+
+  balanced:
+    description: "Balanced preset — meets TZ requirements"
+    resolution:
+      width: 768
+      height: 512
+    phase1:
+      steps: 30
+      guidance_scale: 10
+      strength: 0.9
+      controlnet_depth_scale: 0.5
+      controlnet_seg_scale: 0.5
+      ip_adapter_scale: 0.4
+    phase2:
+      num_frames: 16
+      fps_base: 3
+      steps: 6
+      guidance_scale: 6.0
+      strength: 0.40
+      controlnet_depth_scale: 0.85
+      controlnet_seg_scale: 0.70
+      ip_adapter_scale: 0.75
+    memory:
+      fp16: true
+      attention_slicing: true
+      xformers: true
+      cpu_offload: true
+      sequential_offload: false
+      vae_tiling: true
+    optional_modules:
+      animatediff: false
+      realesrgan: true
+      rife: true
+    targets:
+      image_time_seconds: 60
+      video_time_seconds: 300
+      vram_peak_gb: 8.0
+
+  quality:
+    description: "Quality preset — best effort within 8GB, may need heavy offload"
+    resolution:
+      width: 768
+      height: 512
+    fallback_resolution:
+      width: 512
+      height: 512
+    phase1:
+      steps: 50
+      guidance_scale: 10
+      strength: 0.9
+      controlnet_depth_scale: 0.5
+      controlnet_seg_scale: 0.5
+      ip_adapter_scale: 0.4
+    phase2:
+      num_frames: 16
+      fps_base: 3
+      steps: 8
+      guidance_scale: 6.5
+      strength: 0.45
+      controlnet_depth_scale: 0.95
+      controlnet_seg_scale: 0.75
+      ip_adapter_scale: 0.85
+    memory:
+      fp16: true
+      attention_slicing: true
+      xformers: true
+      cpu_offload: true
+      sequential_offload: true
+      vae_tiling: true
+    optional_modules:
+      animatediff: true
+      realesrgan: true
+      rife: true
+    targets:
+      image_time_seconds: 75
+      video_time_seconds: 360
+      vram_peak_gb: 8.0
+
+# ============================================================
+# OOM FALLBACK STRATEGY
+# ============================================================
+# When torch.cuda.mem_get_info() shows free VRAM < threshold:
+#   1. Reduce resolution to fallback_resolution (if defined)
+#   2. Reduce steps: phase2.steps = max(4, steps - 2)
+#   3. Disable one ControlNet (keep depth, drop seg)
+#   4. Enable sequential_offload
+#
+# NEVER change model checkpoints as a fallback.
+# ============================================================
+oom_fallback:
+  vram_threshold_gb: 0.9
+  strategy:
+    - action: "reduce_resolution"
+      description: "Fall back to 512x512 if available"
+    - action: "reduce_steps"
+      description: "Reduce phase2 steps by 2 (min 4)"
+    - action: "disable_controlnet_seg"
+      description: "Keep depth ControlNet only"
+    - action: "enable_sequential_offload"
+      description: "Switch to sequential CPU offload"
+
+# ============================================================
+# NEGATIVE PROMPT DEFAULTS
+# ============================================================
+negative_prompts:
+  default: "window, door, low resolution, banner, logo, watermark, text, deformed, blurry, out of focus, surreal, ugly, beginner"
+  interior: "window, door, low resolution, banner, logo, watermark, text, deformed, blurry, out of focus, surreal, ugly, beginner"

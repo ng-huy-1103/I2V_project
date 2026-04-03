@@ -1,0 +1,151 @@
+{
+  "_description": "Interior design rules for prompt generation. These rules encode spatial relationships and furniture arrangements that SD1.5 cannot reason about on its own.",
+
+  "room_types": {
+    "living_room": {
+      "essential_furniture": ["sofa", "coffee table", "TV"],
+      "optional_furniture": ["armchair", "bookshelf", "floor lamp", "side table", "rug", "curtains", "wall art"],
+      "layout_rules": [
+        "sofa facing the TV on the opposite wall",
+        "coffee table centered between the sofa and TV",
+        "armchairs flanking the sofa on both sides",
+        "floor lamp beside the sofa",
+        "bookshelf along the wall next to the TV",
+        "rug under the coffee table and in front of the sofa"
+      ],
+      "scene_description": "sofa in the foreground facing a wall-mounted TV on the far wall, coffee table on a rug between them, floor lamp beside the sofa, bookshelf next to the TV"
+    },
+    "bedroom": {
+      "essential_furniture": ["bed", "nightstand", "wardrobe"],
+      "optional_furniture": ["desk", "chair", "mirror", "lamp", "rug", "curtains", "dresser"],
+      "layout_rules": [
+        "bed centered against the main wall",
+        "nightstands on both sides of the bed",
+        "wardrobe along the wall opposite the bed",
+        "desk near the window for natural light",
+        "mirror on the wall or above the dresser"
+      ],
+      "scene_description": "large bed centered against the back wall, matching nightstands on both sides with lamps, wardrobe on the side wall, rug at the foot of the bed"
+    },
+    "dining_room": {
+      "essential_furniture": ["dining table", "chairs"],
+      "optional_furniture": ["sideboard", "chandelier", "rug", "curtains", "wall art", "cabinet"],
+      "layout_rules": [
+        "dining table centered in the room",
+        "chairs evenly spaced around the table",
+        "chandelier hanging directly above the table",
+        "sideboard along the wall for storage",
+        "rug under the dining table extending beyond chairs"
+      ],
+      "scene_description": "dining table centered in the room with chairs around it, chandelier hanging above, sideboard against the wall, rug under the table"
+    },
+    "home_office": {
+      "essential_furniture": ["desk", "office chair", "bookshelf"],
+      "optional_furniture": ["lamp", "monitor", "filing cabinet", "rug", "plant", "wall clock"],
+      "layout_rules": [
+        "desk facing the room or near the window",
+        "office chair behind the desk",
+        "bookshelf along the wall within arm's reach",
+        "desk lamp on the desk for task lighting",
+        "monitor centered on the desk"
+      ],
+      "scene_description": "desk with a monitor near the window, office chair behind the desk, tall bookshelf along the wall, desk lamp for task lighting"
+    },
+    "kitchen": {
+      "essential_furniture": ["cabinets", "countertop", "sink"],
+      "optional_furniture": ["island", "bar stools", "pendant lights", "refrigerator", "oven", "dining nook"],
+      "layout_rules": [
+        "work triangle between sink, stove, and refrigerator",
+        "island centered in the kitchen with bar stools",
+        "pendant lights hanging above the island",
+        "upper and lower cabinets along the walls"
+      ],
+      "scene_description": "upper and lower cabinets along the walls, center island with bar stools, pendant lights above, sink and stove on the countertop"
+    }
+  },
+
+  "design_styles": {
+    "bauhaus": {
+      "colors": "black, white, gray, with primary color accents (red, yellow, blue)",
+      "materials": "leather, steel, glass, concrete, wood",
+      "characteristics": "geometric shapes, clean lines, minimal ornamentation, functional design",
+      "prompt_keywords": "Bauhaus-inspired, geometric, minimalist, clean lines, functional"
+    },
+    "modern_minimalist": {
+      "colors": "neutral tones, white, beige, gray, black accents",
+      "materials": "natural wood, marble, matte metal, linen",
+      "characteristics": "open space, few furniture pieces, natural light emphasis",
+      "prompt_keywords": "modern minimalist, clean, open space, neutral tones, natural materials"
+    },
+    "scandinavian": {
+      "colors": "white, light wood, soft pastels, gray",
+      "materials": "light oak, birch, wool, cotton, ceramic",
+      "characteristics": "cozy, bright, natural textures, hygge atmosphere",
+      "prompt_keywords": "Scandinavian, cozy, bright, light wood, hygge, natural textures"
+    },
+    "industrial": {
+      "colors": "dark gray, black, brown, rust, exposed brick",
+      "materials": "exposed brick, metal pipes, reclaimed wood, concrete",
+      "characteristics": "raw textures, exposed structure, open plan, vintage lighting",
+      "prompt_keywords": "industrial style, exposed brick, metal, raw textures, loft-style"
+    },
+    "mid_century_modern": {
+      "colors": "warm wood tones, mustard, teal, olive, orange",
+      "materials": "walnut, teak, brass, velvet, leather",
+      "characteristics": "organic curves, tapered legs, retro patterns",
+      "prompt_keywords": "mid-century modern, retro, organic curves, warm tones, tapered legs"
+    },
+    "japanese_zen": {
+      "colors": "earth tones, black, natural wood, white, green",
+      "materials": "tatami, bamboo, rice paper, natural stone, wood",
+      "characteristics": "wabi-sabi, simplicity, natural elements, low furniture",
+      "prompt_keywords": "Japanese zen, wabi-sabi, minimalist, natural materials, serene"
+    },
+    "art_deco": {
+      "colors": "gold, black, emerald green, deep blue, cream",
+      "materials": "velvet, marble, brass, lacquer, mirrors",
+      "characteristics": "geometric patterns, luxurious finishes, bold symmetry",
+      "prompt_keywords": "Art Deco, luxurious, geometric patterns, gold accents, glamorous"
+    },
+    "coastal": {
+      "colors": "blue, white, sandy beige, coral, seafoam",
+      "materials": "rattan, driftwood, linen, rope, shell",
+      "characteristics": "airy, relaxed, ocean-inspired, natural light",
+      "prompt_keywords": "coastal style, beach house, airy, blue and white, natural light"
+    },
+    "bohemian": {
+      "colors": "rich jewel tones, warm earth tones, eclectic mix",
+      "materials": "macrame, rattan, velvet, kilim, natural fibers",
+      "characteristics": "layered textiles, eclectic mix, plants, global influences",
+      "prompt_keywords": "bohemian, eclectic, layered textiles, colorful, artistic"
+    },
+    "hollywood_regency": {
+      "colors": "black, white, gold, hot pink, emerald",
+      "materials": "velvet, lacquer, mirrors, crystal, faux fur",
+      "characteristics": "glamorous, bold, dramatic, high contrast, luxurious",
+      "prompt_keywords": "Hollywood Regency, glamorous, bold, dramatic, luxurious finishes"
+    },
+    "tropical": {
+      "colors": "green, teal, coral, warm wood, white",
+      "materials": "bamboo, rattan, palm leaf patterns, tropical wood",
+      "characteristics": "lush plants, natural textures, resort-style, relaxed",
+      "prompt_keywords": "tropical style, lush greenery, resort-style, natural textures, warm"
+    }
+  },
+
+  "spatial_principles": {
+    "focal_point": "Every room needs a focal point — TV in living room, bed in bedroom, table in dining room",
+    "symmetry": "Arrange furniture symmetrically around the focal point for balanced composition",
+    "traffic_flow": "Leave clear pathways between furniture groups, minimum 90cm walkways",
+    "scale": "Furniture should be proportional to the room size — avoid oversized pieces in small rooms",
+    "grouping": "Group related furniture together — seating area, work area, sleeping area",
+    "wall_anchoring": "Large furniture (sofa, bed, wardrobe) should be anchored against walls",
+    "lighting_layers": "Combine ambient (ceiling), task (desk lamp), and accent (floor lamp) lighting",
+    "rug_placement": "Rugs should be large enough to fit under the front legs of all surrounding furniture"
+  },
+
+  "negative_prompt_rules": {
+    "always_exclude": "floating furniture, furniture clipping through walls, impossible perspective, overlapping objects",
+    "interior_exclude": "window, door, low resolution, banner, logo, watermark, text, deformed, blurry, out of focus, surreal, ugly, beginner"
+  }
+}

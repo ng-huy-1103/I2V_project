@@ -1,0 +1,45 @@
+
+#   pip install torch==2.6.0+cu126 torchvision==0.21.0+cu126 xformers==0.0.29.post3 --index-url https://download.pytorch.org/whl/cu126
+#   pip install -r requirements.txt
+
+torch>=2.6.0
+torchvision>=0.21.0
+xformers>=0.0.29.post3
+
+# Diffusion pipeline
+diffusers==0.32.2
+transformers==4.47.1
+accelerate==1.13.0
+safetensors==0.7.0
+
+#ControlNet preprocessing 
+controlnet-aux==0.0.10
+
+#Image processing
+opencv-python==4.13.0.92
+Pillow==11.1.0
+numpy==2.2.2
+scipy==1.15.3
+
+#Depth / segmentation model support
+timm==1.0.25
+
+#Evaluation metrics
+lpips==0.1.4
+scikit-image==0.25.2
+
+#CLIP for prompt/style alignment
+open-clip-torch==3.3.0
+
+#Video encoding
+ffmpeg-python==0.2.0
+
+#Configuration
+PyYAML==6.0.3
+
+#Data handling
+pandas==2.3.3
+
+#Logging and utilities
+tqdm==4.67.3
+
